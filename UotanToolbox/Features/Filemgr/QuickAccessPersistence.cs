@@ -38,7 +38,7 @@ public static class QuickAccessPersistence
     /// <para>获取快捷访问配置文件的完整路径。</para>
     /// Gets the full path of the quick access configuration file.
     /// </summary>
-    private static string ConfigFilePath => Path.Combine(Global.runpath, ConfigFileName);
+    private static string ConfigFilePath => Path.Combine(Global.data_path, ConfigFileName);
 
     /// <summary>
     /// <para>从配置文件加载自定义快捷访问项列表。若文件不存在或解析失败，返回空列表。</para>

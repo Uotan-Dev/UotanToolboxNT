@@ -23,6 +23,10 @@ internal static class Program
     public static AppBuilder BuildAvaloniaApp()
     {
         Global.runpath = System.AppDomain.CurrentDomain.BaseDirectory;//获取工具运行路径
+        // Keep user data outside the signed macOS bundle.
+        Global.data_path = OperatingSystem.IsMacOS()
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "UotanToolbox")
+            : Global.runpath;
         Global.tmp_path = Path.GetTempPath();
         if (OperatingSystem.IsLinux())
         {
@@ -43,16 +47,10 @@ internal static class Program
         else if (OperatingSystem.IsMacOS())
         {
             Global.System = "macOS";
-            Global.log_path = Path.Combine(Global.runpath, "Log");
-            if (!File.Exists(Global.log_path))
-            {
-                _ = Directory.CreateDirectory(Global.log_path);
-            }
-            Global.backup_path = Path.Combine(Global.runpath, "Backup");
-            if (!File.Exists(Global.backup_path))
-            {
-                _ = Directory.CreateDirectory(Global.backup_path);
-            }
+            Global.log_path = Path.Combine(Global.data_path, "Log");
+            Global.backup_path = Path.Combine(Global.data_path, "Backup");
+            Directory.CreateDirectory(Global.log_path);
+            Directory.CreateDirectory(Global.backup_path);
         }
         else if (OperatingSystem.IsWindows())
         {

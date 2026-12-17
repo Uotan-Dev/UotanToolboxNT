@@ -9,6 +9,7 @@ namespace UotanToolbox.Common
     {
         public static bool checkdevice = true;
         public static string runpath = string.Empty;
+        public static string data_path = string.Empty;
         public static string bin_path = string.Empty;
         public static string tmp_path = string.Empty;
         public static string log_path = string.Empty;

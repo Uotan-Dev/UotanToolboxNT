@@ -46,7 +46,7 @@
 
 - 在 [Github Release](https://github.com/Uotan-Dev/UotanToolboxNT/releases) 下载对应的最新版本。
 	- Windows版本的ZIP请使用第三方工具解压，带 Installer 的为安装程序。
-	- macOS运行须在终端执行命令：`sudo xattr -r -d com.apple.quarantine UotanToolbox.app`
+	- macOS 版请打开 DMG，将 UotanToolbox 拖到右侧的「应用程序」文件夹，再从「应用程序」中启动。若首次打开时提示无法验证开发者，请先确认下载来源可信，再前往「系统设置 → 隐私与安全性」点击「仍要打开」。
 	- 龙芯版本推荐使用新世界，不确定旧世界是否能够正常使用。
 
 ## ⚙️ 开发环境
